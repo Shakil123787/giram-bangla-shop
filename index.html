@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giram Bangla Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7f5;color:#222}
+header{background:#087c46;color:white;padding:18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:bold}
+.search{padding:18px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:9px;font-size:16px}
+.banner{margin:5px 15px;padding:30px 15px;background:#087c46;color:white;text-align:center;border-radius:14px}
+.banner h1{font-size:27px}
+h2{margin:22px 15px 12px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 15px}
+.cat,.product{background:white;padding:15px;border-radius:12px;text-align:center}
+.cat{font-weight:bold}
+.product img{width:100%;height:120px;object-fit:contain}
+.price{color:#087c46;font-weight:bold}
+button{background:#087c46;color:white;border:0;padding:10px;border-radius:7px}
+footer{background:#153b2a;color:white;text-align:center;padding:25px;margin-top:25px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🛍️ Giram Bangla Shop</div>
+<div>🛒 <span id="count">0</span></div>
+</header>
+<div class="search">
+<input id="search" placeholder="পণ্য খুঁজুন..." oninput="findProduct()">
+</div>
+<div class="banner">
+<h1>স্বাগতম Giram Bangla Shop-এ</h1>
+<p>সব ধরনের পণ্য এখন এক জায়গায়!</p>
+<p>সহজ কেনাকাটা • সাশ্রয়ী দাম</p>
+</div>
+<h2>🛍️ ক্যাটাগরি</h2>
+<div class="categories">
+<div class="cat">👕<p>পোশাক</p></div>
+<div class="cat">📱<p>ইলেকট্রনিক্স</p></div>
+<div class="cat">🍯<p>খাবার ও মধু</p></div>
+<div class="cat">💄<p>কসমেটিকস</p></div>
+<div class="cat">🏠<p>ঘরের জিনিস</p></div>
+<div class="cat">🎁<p>অন্যান্য</p></div>
+</div>
+<h2>🔥 আমাদের পণ্য</h2>
+<div class="products">
+<div class="product" data-name="টি শার্ট">
+<img src="https://placehold.co/250x150?text=T-Shirt">
+<h3>টি-শার্ট</h3><p class="price">৳ ৩৫০</p>
+<button onclick="addCart()">কার্টে যোগ করুন</button>
+</div>
+<div class="product" data-name="হেডফোন">
+<img src="https://placehold.co/250x150?text=Headphone">
+<h3>হেডফোন</h3><p class="price">৳ ৫৫০</p>
+<button onclick="addCart()">কার্টে যোগ করুন</button>
+</div>
+<div class="product" data-name="মধু">
+<img src="https://placehold.co/250x150?text=Honey">
+<h3>খাঁটি মধু</h3><p class="price">৳ ৬০০</p>
+<button onclick="addCart()">কার্টে যোগ করুন</button>
+</div>
+<div class="product" data-name="কসমেটিকস">
+<img src="https://placehold.co/250x150?text=Beauty">
+<h3>কসমেটিকস</h3><p class="price">৳ ৪৫০</p>
+<button onclick="addCart()">কার্টে যোগ করুন</button>
+</div>
+</div>
+<footer>
+<h3>Giram Bangla Shop</h3>
+<p>আপনার বিশ্বস্ত অনলাইন শপ</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+<script>
+let count=0;
+function addCart(){
+count++;
+document.getElementById('count').innerText=count;
+alert('পণ্য কার্টে যোগ হয়েছে!');
+}
+function findProduct(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.product').forEach(p=>{
+p.style.display=p.dataset.name.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>
